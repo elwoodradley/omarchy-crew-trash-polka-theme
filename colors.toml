@@ -1,0 +1,32 @@
+# Crew Trash Polka: red/black/cream trash-polka collage x cel-shaded ink, 1996 hard-hat crest
+mode = "dark"
+
+accent = "#ce201c"
+selection = "#3d1816"
+muted = "#5f5550"
+
+background = "#161313"
+dark_background = "#0f0d0d"
+darker_background = "#080707"
+lighter_background = "#262020"
+
+foreground = "#ece4d2"
+dark_foreground = "#8e8476"
+light_foreground = "#d8cfbc"
+bright_foreground = "#fbf6ea"
+
+red = "#ce201c"
+yellow = "#f3cc36"
+orange = "#e2672a"
+green = "#8fae5a"
+cyan = "#5fa8a0"
+blue = "#7f9bb3"
+magenta = "#c25a7c"
+brown = "#7a4a32"
+
+bright_red = "#ff4a3d"
+bright_yellow = "#ffdf66"
+bright_green = "#b0cc78"
+bright_cyan = "#86c9c1"
+bright_blue = "#a6b6c3"
+bright_magenta = "#e083a2"
