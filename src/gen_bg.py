@@ -5,7 +5,10 @@ import random
 import sys
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 
-W, H = 2560, 1440
+# Design space is 16:10 so laptops (2880x1800) show the whole piece; 16:9 desktops
+# crop ~5% off the top and bottom, so keep text and key shapes inside that margin.
+W, H = 2560, 1600
+OUT_W, OUT_H = 3840, 2400  # final file size: sharp on 1440p and 2.8K screens
 S = 2  # supersample
 FONT = "/usr/share/fonts/noto/NotoSans-Black.ttf"
 FONT_NARROW = "/usr/share/fonts/gsfonts/NimbusSansNarrow-Bold.otf"
@@ -250,7 +253,7 @@ def make(variant, out, seed):
     ImageDraw.Draw(vig).rectangle((0, 0, w, h), outline=255, width=14 * S)
     canvas.paste(Image.new("RGB", (w, h), INK), (0, 0), vig)
 
-    canvas.resize((W, H), Image.LANCZOS).save(out, quality=92)
+    canvas.resize((OUT_W, OUT_H), Image.LANCZOS).save(out, quality=92)
 
 
 if __name__ == "__main__":

@@ -7,7 +7,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
-from gen_bg import splatter, halftone, grunge, W, H, S, LOGO  # noqa: E402
+from gen_bg import splatter, halftone, grunge, W, H, S, LOGO, OUT_W, OUT_H  # noqa: E402
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops  # noqa: E402
 import os  # noqa: E402
 import gen_bg  # noqa: E402
@@ -187,10 +187,10 @@ def make(variant, out, seed):
         brush_ring(canvas, w * 0.5, h * 0.5, 540 * S, 70 * S, line, rng, start=150)
         splatter(canvas, w * 0.84, h * 0.76, 120 * S, RED, RED_SH, INK, rng, spray=0.9)
         splatter(canvas, w * 0.13, h * 0.74, 95 * S, INK if not dark else PAPER, (70, 62, 58) if not dark else (180, 170, 150), INK, rng, spray=0.8)
-        stamp(canvas, (w * 0.17, h * 0.11), "COLUMBUS", F_BLACK, 130 * S, line, 7, rng)
+        stamp(canvas, (w * 0.17, h * 0.13), "COLUMBUS", F_BLACK, 130 * S, line, 7, rng)
         stamp(canvas, (w * 0.86, h * 0.20), "1996", F_BLACK, 230 * S, line, -11, rng, distress=0.32, outline=RED)
         stamp(canvas, (w * 0.80, h * 0.58), "HARD WORK", F_MONO, 70 * S, line, -4, rng)
-        stamp(canvas, (w * 0.16, h * 0.90), "AMERICA'S HARDEST WORKING TEAM", F_NARROW, 50 * S, line, 3, rng, distress=0.3, outline=None if not dark else INK)
+        stamp(canvas, (w * 0.23, h * 0.87), "AMERICA'S HARDEST WORKING TEAM", F_NARROW, 50 * S, line, 3, rng, distress=0.3, outline=None if not dark else INK)
         crest(canvas, w * 0.5, h * 0.5, 820 * S, INK, RED)
         brush(canvas, (w * 0.30, h * 0.86), (w * 0.74, h * 0.64), 80 * S, RED, rng, bend=0.05, multiply=True)
     else:  # "slash": crest left, big red X right
@@ -202,13 +202,14 @@ def make(variant, out, seed):
         splatter(canvas, w * 0.60, h * 0.18, 90 * S, RED, RED_SH, INK, rng, spray=0.8)
         splatter(canvas, w * 0.92, h * 0.82, 110 * S, INK, (70, 62, 58), INK, rng, spray=0.8)
         stamp(canvas, (w * 0.74, h * 0.50), "CREW", F_BLACK, 300 * S, PAPER, -14, rng, distress=0.32, outline=INK)
-        stamp(canvas, (w * 0.30, h * 0.08), "THE CREW · EST. 1996", F_MONO, 64 * S, INK, 0, rng)
-        stamp(canvas, (w * 0.30, h * 0.93), "COLUMBUS, OHIO", F_NARROW, 70 * S, RED, 0, rng)
+        stamp(canvas, (w * 0.30, h * 0.11), "THE CREW · EST. 1996", F_MONO, 64 * S, INK, 0, rng)
+        stamp(canvas, (w * 0.30, h * 0.89), "COLUMBUS, OHIO", F_NARROW, 70 * S, RED, 0, rng)
         crest(canvas, w * 0.30, h * 0.5, 840 * S, INK, RED, angle=-5)
         brush(canvas, (w * 0.08, h * 0.30), (w * 0.52, h * 0.18), 70 * S, RED, rng, bend=-0.05, multiply=True)
 
-    frame(canvas, INK)
-    canvas.resize((W, H), Image.LANCZOS).save(out)
+    if os.environ.get("FRAME"):
+        frame(canvas, INK)
+    canvas.resize((OUT_W, OUT_H), Image.LANCZOS).save(out)
 
 
 if __name__ == "__main__":
